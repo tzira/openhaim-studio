@@ -4,6 +4,7 @@ Static one-page site (Hebrew / English) + a private admin area for leads and vis
 
 ```
 index.html          the site
+newsletter/         mailing-list signup (Hebrew). Saved in the leads table with source/message רשימת תפוצה
 admin/index.html    studio admin: leads (new / handled, notes) + live visit stats
 js/config.js        Supabase URL + anon key (fill in once)
 js/backend.js       sends the contact form and logs visits (source, device, language)

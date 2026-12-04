@@ -31,5 +31,5 @@
       .catch(() => post('visits', { ...ctx, path: location.pathname }).catch(() => {}));   // older table without the new columns
   }
   api.ready = true;
-  api.submitLead = lead => post('leads', { name: lead.name, phone: lead.phone || null, email: lead.email || null, message: lead.message || null, lang: lead.lang, source, session_id: sid });
+  api.submitLead = lead => post('leads', { name: lead.name, phone: lead.phone || null, email: lead.email || null, message: lead.message || null, lang: lead.lang, source: lead.source || source, session_id: sid });
 })();
