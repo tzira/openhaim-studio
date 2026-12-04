@@ -1,0 +1,6 @@
+# Newsletter alert. A database webhook calls this function with the project
+# secret key on the apikey header. verify_jwt stays off because the new
+# sb_secret_ keys are not JWTs. The function accepts only that secret key.
+
+[functions.notify-newsletter]
+verify_jwt = false
