@@ -397,7 +397,7 @@ footer {
     }).catch(() => {});
     try {
       await B.submitLead({ name, phone, email, message: MARK, source: MARK, lang: 'he' });
-      await toSendmsg;
+      await Promise.race([toSendmsg, new Promise(r => setTimeout(r, 1500))]);   // give it a moment, never hang
       showThanks();
     } catch (err) {
       fail('השליחה לא הצליחה. נסו שוב, או כתבו אל openhaim.studio@gmail.com.');
