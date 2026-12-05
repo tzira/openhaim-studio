@@ -85,7 +85,8 @@ body::before {
   display: block;
   position: relative;
   width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 1600 / 1222;
+  max-height: 44vh;
   overflow: hidden;
   background: #e7dccb;
   line-height: 0;
@@ -125,8 +126,9 @@ main {
   height: 1px;
   background: var(--limestone);
   border: 0;
-  margin: 0 0 28px;
+  margin: 0 0 22px;
 }
+.wrap { flex: 1 0 auto; display: flex; flex-direction: column; }
 
 h1 {
   font-family: "Frank Ruhl Libre", "Frank Ruhl Libre Local", "FrankRuehl", "Times New Roman", serif;
@@ -146,7 +148,7 @@ h1:focus { outline: none; }
   max-width: 28em;
 }
 
-.lead { margin-bottom: 36px; }
+.lead { margin-bottom: 26px; }
 
 #signup, #thanks { width: 100%; }
 
@@ -163,7 +165,7 @@ form {
   text-align: right;
 }
 
-.field { margin-bottom: 18px; }
+.field { margin-bottom: 14px; }
 
 label {
   display: block;
@@ -271,16 +273,38 @@ footer {
   color: var(--taupe);
 }
 
-@media (min-width: 720px) {
-  .hero {
-    aspect-ratio: 16 / 9;
-    width: min(100%, 1120px);
-    margin-inline: auto;
+/* computer: image beside the form, both the same height */
+@media (min-width: 900px) {
+  .wrap {
+    flex-direction: row;
+    align-items: center;
+    gap: clamp(40px, 6vw, 88px);
+    width: min(1080px, calc(100% - 80px));
+    margin: auto;
+    padding: 48px 0;
   }
+  .hero {
+    flex: 1 1 0;
+    max-height: none;
+    aspect-ratio: 1600 / 1222;
+  }
+  .hero::after { display: none; }
+  main {
+    flex: 0 0 400px;
+    width: 400px;
+    margin: 0;
+    padding: 0;
+    align-items: flex-start;
+    text-align: right;
+  }
+  .rule { margin-bottom: 26px; }
+  h1 { font-size: 2rem; }
+  .status { text-align: right; }
 }
 </style>
 </head>
 <body>
+<div class="wrap">
 <a class="hero" href="/" aria-label="Tzira Openhaim Interior Design Studio"><img src="hero.webp" width="1600" height="1222" alt="Tzira Openhaim Interior Design Studio"></a>
 <main>
   <hr class="rule">
@@ -314,6 +338,7 @@ footer {
     <p>שמחה שהצטרפת. אשלח מכאן טיפים, טרנדים ודברים מעניינים מהסטודיו.</p>
   </div>
 </main>
+</div>
 <footer>Tzira Openhaim · Interior Design Studio</footer>
 <script src="/js/config.js"></script>
 <script src="/js/backend.js"></script>
@@ -365,8 +390,14 @@ footer {
     const label = btn.textContent;
     btn.textContent = 'שולחים…';
     status.textContent = 'שולחים…';
+    // also add to the studio list in Sendmsg (form 197 -> group "סטודיו - מתעניינים"); never blocks the signup
+    const toSendmsg = fetch('https://panel.sendmsg.co.il/AddUserFromSite.aspx', {
+      method: 'POST', mode: 'no-cors', keepalive: true,
+      body: new URLSearchParams({ id: '197', form: 'a26c8073-232d-4f0b-8b24-83abefd7b7b3', email, '1': name, 'FAKE-I_agree': 'true' })
+    }).catch(() => {});
     try {
       await B.submitLead({ name, phone, email, message: MARK, source: MARK, lang: 'he' });
+      await toSendmsg;
       showThanks();
     } catch (err) {
       fail('השליחה לא הצליחה. נסו שוב, או כתבו אל openhaim.studio@gmail.com.');

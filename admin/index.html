@@ -139,6 +139,7 @@ td.ltr { direction: ltr; text-align: end; color: var(--muted); max-width: 260px;
     <a class="wm" href="../" target="_blank" rel="noopener"><b>TZIRA OPENHAIM</b><span>STUDIO ADMIN</span></a>
     <nav class="tabs" role="tablist">
       <button role="tab" aria-selected="true" data-tab="leads">פניות<span class="badge" id="badge" hidden>0</span></button>
+      <button role="tab" aria-selected="false" data-tab="subs">נרשמים לניוזלטר<span class="badge" id="badge-subs" hidden>0</span></button>
       <button role="tab" aria-selected="false" data-tab="stats">נתוני גלישה</button>
     </nav>
     <div class="who"><span id="who"></span><button class="btn ghost" type="button" id="logout" style="padding:7px 14px">יציאה</button></div>
@@ -153,7 +154,6 @@ td.ltr { direction: ltr; text-align: end; color: var(--muted); max-width: 260px;
     </section>
     <section id="tab-leads">
       <span class="cap">Leads</span><h2>פניות מהאתר</h2>
-      <button class="btn export" type="button" id="export-news">הורדת רשימת הנרשמים לאקסל</button>
       <div class="bar">
         <div class="chips" id="filters">
           <button class="chip" data-f="new" aria-pressed="true">חדשות <span id="c-new"></span></button>
@@ -163,6 +163,13 @@ td.ltr { direction: ltr; text-align: end; color: var(--muted); max-width: 260px;
         <input class="search" id="q" type="search" placeholder="חיפוש לפי שם, טלפון או מילה">
       </div>
       <div class="leads" id="leads"></div>
+    </section>
+
+    <section id="tab-subs" hidden>
+      <span class="cap">Newsletter</span><h2>נרשמים לניוזלטר</h2>
+      <button class="btn export" type="button" id="export-news">הורדת רשימת הנרשמים לאקסל</button>
+      <p class="meta">כל מי שנרשם בדף ההרשמה באתר נכנס גם אוטומטית לקבוצה "סטודיו - מתעניינים" בשלח מסר.</p>
+      <div class="panel"><table><thead><tr><th>מתי</th><th>שם</th><th>מייל</th><th>טלפון</th></tr></thead><tbody id="subs"></tbody></table></div>
     </section>
 
     <section id="tab-stats" hidden>
@@ -200,7 +207,10 @@ td.ltr { direction: ltr; text-align: end; color: var(--muted); max-width: 260px;
   const VIS = v => v.is_returning === true ? '<span class="vis-ret">חוזר</span>' : v.is_returning === false ? '<span class="vis-new">חדש</span>' : '—';
   const nr = arr => { const n = arr.filter(v => v.is_returning === false).length, r = arr.filter(v => v.is_returning === true).length; return [n, r]; };
   const toast = t => { const el = document.createElement('div'); el.className = 'toast'; el.textContent = t; document.body.appendChild(el); setTimeout(() => el.remove(), 3200); };
-  let sb = null, leads = [], filter = 'new', range = 7, visits = [];
+  let sb = null, leads = [], subs = [], filter = 'new', range = 7, visits = [];
+  const X0 = window.TONewsletterExport;
+  const NEWS = X0 ? X0.isNewsletter : (l => !!l && (l.source === 'רשימת תפוצה' || l.message === 'רשימת תפוצה'));
+  const ISTEST = X0 ? X0.isTest : (() => false);
 
   /* ---------- data layer ---------- */
   const store = {
@@ -287,6 +297,14 @@ td.ltr { direction: ltr; text-align: end; color: var(--muted); max-width: 260px;
     }
   });
 
+  /* ---------- newsletter signups ---------- */
+  function renderSubs() {
+    const list = subs.filter(l => !ISTEST(l));
+    $('badge-subs').textContent = list.length; $('badge-subs').hidden = !list.length;
+    $('subs').innerHTML = list.map(l => `<tr><td>${fmt(l.created_at)}</td><td>${esc(l.name)}</td><td class="ltr">${l.email ? `<a href="mailto:${esc(l.email)}">${esc(l.email)}</a>` : '—'}</td><td class="ltr">${esc(l.phone || '—')}</td></tr>`).join('') || '<tr><td colspan="4" class="meta">אין נרשמים עדיין</td></tr>';
+  }
+  const splitLeads = all => { leads = all.filter(l => !NEWS(l)); subs = all.filter(NEWS); };
+
   /* ---------- stats ---------- */
   const bars = (el, entries, total) => { el.innerHTML = entries.length ? entries.map(([k, v]) => `<div class="row"><span>${esc(k)}</span><span class="t"><i style="width:${Math.max(2, v / total * 100)}%"></i></span><b>${v}</b></div>`).join('') : '<p class="meta">אין נתונים עדיין</p>'; };
   const count = (arr, key) => Object.entries(arr.reduce((m, v) => { const k = key(v) || 'לא ידוע'; m[k] = (m[k] || 0) + 1; return m; }, {})).sort((a, b) => b[1] - a[1]);
@@ -335,19 +353,20 @@ td.ltr { direction: ltr; text-align: end; color: var(--muted); max-width: 260px;
   document.querySelector('.tabs').addEventListener('click', e => {
     const b = e.target.closest('[data-tab]'); if (!b) return;
     document.querySelectorAll('.tabs [data-tab]').forEach(x => x.setAttribute('aria-selected', x === b));
-    $('tab-leads').hidden = b.dataset.tab !== 'leads'; $('tab-stats').hidden = b.dataset.tab !== 'stats';
+    $('tab-leads').hidden = b.dataset.tab !== 'leads'; $('tab-subs').hidden = b.dataset.tab !== 'subs'; $('tab-stats').hidden = b.dataset.tab !== 'stats';
     if (b.dataset.tab === 'stats') renderStats();
   });
 
   /* ---------- start ---------- */
   async function startApp(email) {
     $('login').hidden = true; $('app').hidden = false; $('who').textContent = email || '';
-    try { leads = await store.leads(); } catch (err) { toast('אין הרשאה לקרוא פניות — בדקי שהמייל זהה למייל בהגדרות'); leads = []; }
-    renderLeads();
+    try { splitLeads(await store.leads()); } catch (err) { toast('אין הרשאה לקרוא פניות — בדקי שהמייל זהה למייל בהגדרות'); leads = []; subs = []; }
+    renderLeads(); renderSubs();
     if (!sb) return;
     loadOverview();
     sb.channel('studio').on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'leads' }, p => {
-      leads.unshift({ ...p.new, _fresh: true }); renderLeads(); toast('פנייה חדשה מ' + p.new.name);
+      if (NEWS(p.new)) { subs.unshift(p.new); renderSubs(); toast('הרשמה חדשה לניוזלטר: ' + p.new.name); return; }
+      leads.unshift({ ...p.new, _fresh: true }); renderLeads(); renderOverview(); toast('פנייה חדשה מ' + p.new.name);
     }).on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'visits' }, p => {
       ovVisits.unshift(p.new); renderOverview();
       if (new Date(p.new.created_at) >= new Date(Date.now() - range * 864e5)) { visits.unshift(p.new); if (!$('tab-stats').hidden) renderStats(); else live(); }
