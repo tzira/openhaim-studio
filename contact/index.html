@@ -93,5 +93,6 @@ const B=window.TOBackend; if(!B||!B.ready){note.textContent='אפשר גם לה�
 btn.disabled=true;note.textContent='שולחת…';
 try{await B.submitLead({name:n,phone:ph,email:em,message:msg,lang:'he'});e.target.reset();note.textContent=`תודה ${n}! הפנייה התקבלה ונחזור אליכם בהקדם.`;}
 catch(err){note.textContent='משהו השתבש בשליחה. אפשר לנסות שוב או להתקשר: 052-767-0335';}finally{btn.disabled=false;}});})();</script>
+<script src="/js/newsletter-popup.js" defer></script>
 </body>
 </html>
