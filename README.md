@@ -26,3 +26,6 @@ reel_*.mp4          hero films (horizontal for desktop, vertical for phones)
 5. Open `/admin/` on the site and sign in.
 
 Until `js/config.js` is filled in, the form shows a polite notice and `/admin/` opens in a sample-data preview mode.
+
+## Newsletter email alert
+`supabase/functions/notify-newsletter` emails openhaim.studio@gmail.com when a new lead is marked `רשימת תפוצה` (source or message). The subscriber is not a recipient. The function is not live until it is deployed to the Supabase project with a Resend API key and a Database Webhook on `public.leads` INSERT. Contact-form leads are stored as usual and do not send this alert.
