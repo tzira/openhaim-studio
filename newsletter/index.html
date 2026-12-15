@@ -301,6 +301,9 @@ footer {
   h1 { font-size: 2rem; }
   .status { text-align: right; }
 }
+.agree { display: flex; gap: 10px; align-items: flex-start; text-align: right; font-size: 0.95rem; line-height: 1.55; margin: 4px 0 18px; cursor: pointer; }
+.agree input[type="checkbox"] { width: 20px; height: 20px; min-height: 0; margin: 2px 0 0; padding: 0; flex: none; accent-color: var(--olive); }
+.agree a, footer a { color: inherit; }
 </style>
 </head>
 <body>
@@ -328,6 +331,7 @@ footer {
         <label for="phone">טלפון <span class="optional">(אופציונלי)</span></label>
         <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" dir="ltr">
       </div>
+      <label class="agree" for="agree"><input id="agree" name="agree" type="checkbox" required><span>אני רוצה לקבל במייל טיפים, עדכונים והצעות מצירה אופנהיים, סטודיו לעיצוב פנים. אפשר להסיר את עצמי בכל רגע. <a href="/privacy/">מדיניות פרטיות</a></span></label>
       <button type="submit">הצטרפות</button>
       <p class="status" id="status" role="alert"></p>
     </form>
@@ -339,7 +343,7 @@ footer {
   </div>
 </main>
 </div>
-<footer>Tzira Openhaim · Interior Design Studio</footer>
+<footer>Tzira Openhaim · Interior Design Studio<br><a href="/privacy/">מדיניות פרטיות</a> · <a href="/accessibility/">הצהרת נגישות</a></footer>
 <script src="/js/config.js"></script>
 <script src="/js/backend.js"></script>
 <script>
@@ -381,6 +385,8 @@ footer {
     if (!email) { emailEl.setAttribute('aria-invalid', 'true'); emailEl.focus(); fail('נא למלא כתובת מייל.'); return; }
     if (!emailOk(email)) { emailEl.setAttribute('aria-invalid', 'true'); emailEl.focus(); fail('כתובת המייל לא נראית תקינה. בדקו אותה ונסו שוב.'); return; }
     if (phone.length > 40) { phoneEl.setAttribute('aria-invalid', 'true'); phoneEl.focus(); fail('מספר הטלפון ארוך מדי.'); return; }
+
+    if (!$('agree').checked) { $('agree').focus(); fail('כדי להצטרף צריך לסמן את האישור לקבלת מיילים.'); return; }
 
     const B = window.TOBackend;
     if (!B || !B.ready) { fail('השליחה לא הצליחה. נסו שוב, או כתבו אל openhaim.studio@gmail.com.'); return; }

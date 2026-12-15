@@ -18,8 +18,8 @@
   const remember = s => { try { localStorage.setItem(KEY, JSON.stringify({ s, t: Date.now() })); } catch (e) {} };
 
   const TXT = {
-    he: { title: 'לקבלת טיפים, חידושים וטרנדים לבית', sub: 'הישר מהסטודיו.', email: 'המייל שלכם', go: 'הצטרפות', close: 'סגירה', bad: 'המייל לא נראה תקין', fail: 'לא הצליח, נסו שוב', ok: 'תודה, אתם בפנים ✓', pill: 'לקבלת טיפים ועדכונים' },
-    en: { title: 'Get home design tips, news & trends', sub: 'Straight from the studio.', email: 'Your email', go: 'Join', close: 'Close', bad: 'That email doesn\'t look right', fail: 'Didn\'t work, try again', ok: 'Thank you, you\'re in ✓', pill: 'Get tips & updates' }
+    he: { title: 'לקבלת טיפים, חידושים וטרנדים לבית', sub: 'הישר מהסטודיו.', email: 'המייל שלכם', go: 'הצטרפות', close: 'סגירה', bad: 'המייל לא נראה תקין', fail: 'לא הצליח, נסו שוב', ok: 'תודה, אתם בפנים ✓', pill: 'לקבלת טיפים ועדכונים', agree: 'בהצטרפות מאשרים לקבל מהסטודיו טיפים, עדכונים והצעות במייל. אפשר להסיר בכל רגע.', priv: 'פרטיות' },
+    en: { title: 'Get home design tips, news & trends', sub: 'Straight from the studio.', email: 'Your email', go: 'Join', close: 'Close', bad: 'That email doesn\'t look right', fail: 'Didn\'t work, try again', ok: 'Thank you, you\'re in ✓', pill: 'Get tips & updates', agree: 'By joining you agree to receive tips, updates and offers from the studio by email. Unsubscribe anytime.', priv: 'Privacy' }
   };
   const L = () => (document.documentElement.lang || 'he').slice(0, 2) === 'en' ? 'en' : 'he';
 
@@ -33,6 +33,7 @@
 .tnc.on{opacity:1;transform:none}
 .tnc.now{transition:none}
 .tnc *{box-sizing:border-box;margin:0;padding:0}
+.tnc form{display:block;max-width:none;width:auto}
 .tnc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:0 4px 10px}
 .tnc .tnc-t{color:#F6F1EA;font-family:"Bellefair","Frank Ruhl Libre",serif;font-size:18px;line-height:1.2;letter-spacing:.01em}
 .tnc[dir=ltr] .tnc .tnc-t{color:#F6F1EA;font-family:"Italiana","Didot",serif;letter-spacing:.03em}
@@ -51,6 +52,7 @@
 .tnc-go:hover{background:#fff}.tnc-go:active{transform:scale(.97)}.tnc-go:disabled{opacity:.6}
 .tnc-msg{font-size:12.5px;color:#F3C3AE;margin:7px 6px 0}
 .tnc-msg:empty{display:none}
+.tnc .tnc-n{font-size:12px;line-height:1.45;color:rgba(246,241,234,.85);margin:8px 6px 0}.tnc-n a{color:inherit}
 .tnc .tnc-ok{color:#F6F1EA;font-family:"Bellefair",serif;font-size:19px;text-align:center;padding:6px 0 4px}
 .tnc-hp{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);opacity:0}
 .tnc button:focus-visible{outline:2px solid #F6F1EA;outline-offset:2px}
@@ -83,6 +85,7 @@
     <input class="tnc-hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="tnc-f"><input name="email" type="email" autocomplete="email" inputmode="email" maxlength="160" placeholder="${t.email}" aria-label="${t.email}" required><button class="tnc-go" type="submit">${t.go}</button></div>
     <div class="tnc-msg" role="status"></div>
+    <p class="tnc-n">${t.agree} <a href="/privacy/">${t.priv}</a></p>
   </form>
 </div>`;
     document.body.appendChild(root);

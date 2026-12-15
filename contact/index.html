@@ -66,24 +66,27 @@ footer { background:linear-gradient(rgba(190,176,160,.25),rgba(190,176,160,.25))
 .fbase { text-align:center; font-size:12.5px; color:#66574A; margin-top:14px; }
 @media (max-width:900px) { .grid { grid-template-columns:1fr 1fr; } .duo, form { grid-template-columns:1fr; } .hin { flex-wrap:wrap; } }
 @media (max-width:560px) { .grid { grid-template-columns:1fr; } .gallery { grid-template-columns:1fr; } }
+.skip{position:absolute;right:-9999px;top:8px;z-index:100;background:#2F2721;color:#F3EEE7;padding:10px 18px;text-decoration:none;font-size:15px}.skip:focus{right:12px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "צירה אופנהיים", "item": "https://openhaimstudio.com/"}, {"@type": "ListItem", "position": 2, "name": "צרו קשר", "item": "https://openhaimstudio.com"}]}</script>
 </head>
 <body>
+<a class="skip" href="#main">דילוג לתוכן</a>
 <header><div class="hin"><a class="wm" href="/" aria-label="צירה אופנהיים – דף הבית"><b>TZIRA OPENHAIM</b><span>INTERIOR DESIGN STUDIO</span></a><nav class="main" aria-label="ניווט ראשי"><a href="/">בית</a><a href="/about/">אודות</a><a href="/projects/">פרויקטים</a><a href="/services/">שירותים</a><a href="/contact/" aria-current="page">צרו קשר</a></nav></div></header>
-<main class="wrap">
+<main id="main" class="wrap">
 <p class="crumbs"><a href="/">צירה אופנהיים</a> · צרו קשר</p><span class="cap">Contact</span><h1>צרו קשר עם צירה אופנהיים</h1><p class="lede">צעד ראשון להגשת החלום כאן.</p>
 <section class="duo"><div class="details"><p>טלפון: <a href="tel:+972527670335">052-767-0335</a></p><p>אימייל: <a href="mailto:openhaim.studio@gmail.com">openhaim.studio@gmail.com</a></p><p>ירושלים · פגישות בתיאום מראש</p></div><form id="form" novalidate>
 <div class="f"><label for="c-name">שם</label><input id="c-name" autocomplete="name"></div>
 <div class="f"><label for="c-phone">טלפון</label><input id="c-phone" type="tel" dir="ltr" autocomplete="tel"></div>
 <div class="f full"><label for="c-mail">אימייל</label><input id="c-mail" type="email" dir="ltr" autocomplete="email"></div>
 <div class="f full"><label for="c-msg">מה תרצו לשתף לגבי הפרויקט?</label><textarea id="c-msg"></textarea></div>
-<div class="send"><button class="btn" type="submit">שליחת פנייה</button><p class="note" id="note" role="status"></p></div></form></section>
+<div class="send"><button class="btn" type="submit">שליחת פנייה</button><p class="note" id="note" role="status"></p></div><p class="full" style="grid-column:1/-1;margin:0;font-size:14px;line-height:1.7">הפרטים ישמשו רק כדי לחזור אליכם. <a href="/privacy/">מדיניות פרטיות</a></p></form></section>
 </main>
 <footer>
   <nav class="fnav" aria-label="מפת האתר"><a href="/">בית</a><a href="/about/">אודות</a><a href="/projects/">פרויקטים</a><a href="/services/">שירותים</a><a href="/contact/">צרו קשר</a><a href="/projects/golden-hour/">Golden Hour</a><a href="/projects/little-daydreams/">Little Daydreams</a><a href="/projects/the-quiet-haven/">The Quiet Haven</a><a href="/services/full-service/">ליווי מעטפת מלאה</a><a href="/services/express-makeover/">מייקאובר בהילוך מהיר</a></nav>
   <p class="fname">צירה אופנהיים · סטודיו לעיצוב פנים · ירושלים</p>
   <p class="fbase">© 2026 צירה אופנהיים · עיצוב פנים · <a href="tel:+972527670335" style="text-decoration:none;direction:ltr;unicode-bidi:isolate">052-767-0335</a> · <a href="mailto:openhaim.studio@gmail.com" style="text-decoration:none">openhaim.studio@gmail.com</a></p>
+  <p class="fbase"><a href="/privacy/">מדיניות פרטיות</a> · <a href="/accessibility/">הצהרת נגישות</a></p>
 </footer>
 <script src="/js/config.js"></script><script src="/js/backend.js"></script>
 <script>(()=>{const $=i=>document.getElementById(i);$('form').addEventListener('submit',async e=>{e.preventDefault();
